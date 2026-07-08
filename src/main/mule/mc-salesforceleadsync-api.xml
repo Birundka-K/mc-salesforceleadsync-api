@@ -78,13 +78,11 @@ output application/java
                     level="INFO"
                     message='Salesforce Response : #[write(payload,"application/json")]'/>
 
-           <!-- Save Salesforce Id -->
         <set-variable
                 variableName="salesforceId"
                 value="#[payload.items[0].id]"
                 doc:name="Store Salesforce Id"/>
 
-        <!-- Insert into Database -->
         <db:insert
                 config-ref="Database_Config"
                 doc:name="Insert Lead">
@@ -123,8 +121,6 @@ company : vars.leadData.Company
                 level="INFO"
                 message="Lead inserted into Database"/>
 
-        <!-- Success Response -->
-
         <ee:transform doc:name="Success Response">
 
             <ee:message>
@@ -146,8 +142,6 @@ salesforceId: vars.salesforceId
         </ee:transform>
 				        <error-handler>
 
-            <!-- Database Errors -->
-
             <on-error-propagate
                     type="DB:CONNECTIVITY
                           ,DB:QUERY_EXECUTION
@@ -158,8 +152,6 @@ salesforceId: vars.salesforceId
                 <logger
                         level="ERROR"
                         message="Database Error. Rolling back Salesforce Lead."/>
-
-                <!-- Delete Lead created in Salesforce -->
 
                 <salesforce:delete
                         config-ref="Salesforce_Config"
@@ -196,8 +188,6 @@ error:error.description
                 </ee:transform>
 
             </on-error-propagate>
-
-            <!-- Salesforce Errors -->
 
             <on-error-propagate
                     type="SALESFORCE:CONNECTIVITY
@@ -237,8 +227,6 @@ error:error.description
 
             </on-error-propagate>
 
-            <!-- Duplicate Lead -->
-
             <on-error-propagate
                     type="MULE:DUPLICATE_MESSAGE"
                     logException="true">
@@ -267,8 +255,6 @@ message:"Duplicate Lead. Email already processed."
                 </ee:transform>
 
             </on-error-propagate>
-
-            <!-- Catch All -->
 
             <on-error-propagate
                     type="ANY"
