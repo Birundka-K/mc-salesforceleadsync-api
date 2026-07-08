@@ -1,0 +1,16 @@
+http:
+  host: "localhost"
+  port: "8081"
+  
+salesforce:
+  user: "birundha.0e835ae91770@agentforce.com"
+  password: "![G6UMuu62jpWPdViiVZKm+A==]"
+  sec_token: "8XlqyasEcrtqXt0z8LrQnB23"
+  url: "https://login.salesforce.com/services/Soap/u/64.0"
+  
+db:
+  host: "localhost"
+  port: "3306"
+  user: "root"
+  password: "![mtZwUBiQjKwoK1u489wp8A==]"
+  database: "leaddb"
